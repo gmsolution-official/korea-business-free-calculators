@@ -41,3 +41,26 @@ Statutory rates are re-checked when the law changes (current rates verified 2026
 |---|---|---|
 | Website cost estimate | 우리 홈페이지는 얼마쯤 들까요? | https://node-jh.com/tools/website-cost-estimate/ |
 
+## 🔍 Free website audit & quote check
+
+- **Free website audit** (speed, SSL/HTTPS, SEO, mobile — PDF report): https://node-jh.com/analysis/
+- **Quote check** — is this website quote fair?: https://node-jh.com/price-check/
+- **Development notes**: https://node-jh.com/posts/
+
+## About GM SOLUTION
+
+GM SOLUTION plans, designs, builds and operates websites, apps and business software in Korea.
+
+- Website: https://node-jh.com/
+- Services: https://node-jh.com/services/
+- Contact: help@node-jh.com
+
+## Notes
+
+- Every calculator runs in the browser, needs no account, and shows the rates and sources it uses at the bottom of the page.
+- Results are for reference only. Tax filings and contracts should be confirmed with the relevant authority (e.g., Hometax, Ministry of Employment and Labor 1350) or a licensed professional.
+- Found a wrong rate or want a calculator for your business? Mail help@node-jh.com.
+
+## License
+
+Documentation: CC BY 4.0. Calculator rates and formulas follow the cited public sources.
