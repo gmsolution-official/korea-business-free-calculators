@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 최저임금·주휴수당 · 직원 1명 실제 인건비 계산기 | GM SOLUTION 무료 미니 계산기</title>
+<meta name="description" content="2027년 최저임금 10,700원 기준 주휴수당과 월 환산액, 직원 한 명을 고용할 때 회사가 실제로 쓰는 인건비(4대보험·퇴직금 충당 포함, 약 1.19배)를 바로 계산해 보세요.">
+<style>
+  :root{
+    --navy:#0b1836; --ink:#14203a; --muted:#4d5b76; --line:#d3dbea; --line2:#aab7d0;
+    --bg:#e9eef7; --paper:#fff; --c1:#3650d6; --c2:#c07a10; --tint:#eef2ff; --bad:#b3261e; --ok:#1e7a46;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:linear-gradient(180deg,#e9eef7 0%,#f4f6fb 260px,#f4f6fb 100%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Pretendard,sans-serif;
+    line-height:1.55; font-size:16px;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:28px 18px 48px}
+  .head{padding:10px 4px 20px}
+  .brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.02em;color:var(--navy);font-size:13px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .brand i{width:10px;height:10px;background:var(--c1);border-radius:3px;display:inline-block}
+  h1{font-size:clamp(24px,4.4vw,36px);line-height:1.25;letter-spacing:-.02em;margin:14px 0 8px;color:var(--navy);font-weight:800}
+  h1 span{color:var(--c1);font-size:.62em;display:inline-block;margin-top:6px;font-weight:700}
+  .lead{margin:0;color:var(--muted);font-size:15.5px;max-width:700px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 1px 0 rgba(11,24,54,.04),0 8px 24px -18px rgba(11,24,54,.35)}
+  h2{font-size:18px;margin:0 0 14px;color:var(--navy);letter-spacing:-.01em}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+  label{font-size:13.5px;font-weight:700;color:var(--ink)}
+  input[type=text],select{
+    width:100%;border:1px solid var(--line2);border-radius:10px;background:#fff;color:var(--ink);
+    font:inherit;font-size:16px;padding:10px 12px;outline:none;
+  }
+  input[type=text]:focus,select:focus{border-color:var(--c1);box-shadow:0 0 0 3px rgba(54,80,214,.14)}
+  .hint{margin:0;font-size:12.5px;color:var(--muted)}
+  .result{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .big{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--tint);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .big span{font-size:14px;font-weight:700;color:var(--muted)}
+  .big strong{font-size:clamp(24px,4.8vw,32px);color:var(--c1);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  dl.rows{margin:0;display:flex;flex-direction:column}
+  dl.rows div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #edf1f8}
+  dl.rows div:last-child{border-bottom:0}
+  dl.rows dt{color:var(--muted);font-size:14px}
+  dl.rows dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+  dl.rows div.on dt{color:var(--ink)}
+  dl.rows div.on dd{color:var(--c1)}
+  .note{margin:12px 0 0;font-size:13px;color:var(--muted);background:#f7f9fd;border-left:3px solid var(--line2);padding:8px 10px;border-radius:0 8px 8px 0}
+  .alert{margin:10px 0 0;font-size:13.5px;color:var(--bad);font-weight:600}
+  .ok{margin:10px 0 0;font-size:13.5px;color:var(--ok);font-weight:600}
+  footer.foot{margin-top:22px;padding:16px 4px 0;font-size:13.5px;color:var(--muted)}
+  .links{margin:0 0 10px;line-height:1.9}
+  .links a{color:var(--c1);font-weight:600;word-break:break-all}
+  .fine{font-size:12.5px;line-height:1.7;margin:0}
+  .fine a{color:var(--muted)}
+  @media (max-width:680px){
+    .grid{grid-template-columns:1fr 1fr}
+    .card{padding:16px}
+  }
+  @media (max-width:420px){
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <span class="brand"><i></i>GM SOLUTION · 무료 미니 계산기</span>
+    <h1>2027 최저임금·주휴수당<span>직원 1명 실제 인건비 1.19배까지</span></h1>
+    <p class="lead">2027년 최저임금은 시급 10,700원입니다. 시급과 1주 근무시간으로 주휴수당을 계산하고, 월급에서 4대보험과 퇴직금 충당을 더한 실제 인건비가 얼마인지 확인해 보세요.</p>
+  </header>
+
+  <section class="card" aria-labelledby="h-weekly">
+    <h2 id="h-weekly">1. 최저임금 · 주휴수당 계산기</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="year">적용 연도</label>
+        <select id="year">
+          <option value="2026">2026년 (최저임금 10,320원)</option>
+          <option value="2027" selected>2027년 (최저임금 10,700원)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="wage">시급</label>
+        <input id="wage" type="text" inputmode="numeric" autocomplete="off" value="10,700">
+      </div>
+      <div class="field">
+        <label for="hours">1주 근로시간</label>
+        <input id="hours" type="text" inputmode="decimal" autocomplete="off" value="20">
+        <p class="hint">1주 15시간 미만은 주휴수당이 없습니다.</p>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big"><span id="w-big-label">1주 주휴수당</span><strong id="w-pay">42,800원</strong></div>
+      <dl class="rows">
+        <div><dt>주휴시간</dt><dd id="w-rest">4시간</dd></div>
+        <div><dt>한 달 주휴수당 (4.345주)</dt><dd id="w-monthpay">185,966원</dd></div>
+        <div><dt>일한 시간 임금 (1주)</dt><dd id="w-week">214,000원</dd></div>
+        <div class="on"><dt>1주 합계 (임금 + 주휴수당)</dt><dd id="w-weeksum">256,800원</dd></div>
+        <div><dt>한 달 합계 (4.345주)</dt><dd id="w-months">1,115,796원</dd></div>
+        <div><dt>주휴를 더한 실제 시급</dt><dd id="w-real">12,840원</dd></div>
+      </dl>
+      <p class="alert" id="w-alert" hidden></p>
+      <p class="note">그 주에 일하기로 한 날을 모두 나와야 주휴수당을 받을 수 있습니다. 1주 소정근로시간이 15시간 미만이면 주휴수당이 나오지 않습니다.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-labor">
+    <h2 id="h-labor">2. 직원 1명 실제 인건비 계산기</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="pay">월 급여 (세전, 1명)</label>
+        <input id="pay" type="text" inputmode="numeric" autocomplete="off" value="2,500,000">
+      </div>
+      <div class="field">
+        <label for="bonus">1년 상여금 (1명)</label>
+        <input id="bonus" type="text" inputmode="numeric" autocomplete="off" value="" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="people">직원 수</label>
+        <input id="people" type="text" inputmode="numeric" autocomplete="off" value="1">
+      </div>
+      <div class="field">
+        <label for="accident">산재보험료율 (%)</label>
+        <input id="accident" type="text" inputmode="decimal" autocomplete="off" value="" placeholder="업종마다 다름">
+        <p class="hint">모르면 비워 두세요.</p>
+      </div>
+      <div class="field">
+        <label for="lyear">적용 연도</label>
+        <select id="lyear">
+          <option value="2026">2026년 요율</option>
+          <option value="2027" selected>2027년 요율</option>
+        </select>
+      </div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big"><span id="l-big-label">한 달 평균 인건비 (1명)</span><strong id="l-month">2,964,443원</strong></div>
+      <dl class="rows">
+        <div><dt>월 급여</dt><dd id="l-pay">2,500,000원</dd></div>
+        <div><dt>상여금 (한 달 평균)</dt><dd id="l-bonus">0원</dd></div>
+        <div><dt>회사 부담 4대보험</dt><dd id="l-ins">256,110원</dd></div>
+        <div><dt>퇴직금 충당 (1/12)</dt><dd id="l-sev">208,333원</dd></div>
+        <div><dt>1년 인건비 (1명)</dt><dd id="l-year">35,573,320원</dd></div>
+        <div class="on"><dt>급여 대비 실제 비용</dt><dd id="l-mult">1.19배</dd></div>
+        <div id="l-people-row" hidden><dt id="l-people-label">직원 1명 합계</dt><dd id="l-people-total">-</dd></div>
+      </dl>
+      <p class="alert" id="l-alert" hidden></p>
+      <p class="note" id="l-note">직원 150명 미만 회사 기준입니다. 산재보험은 업종마다 달라 넣지 않았습니다. 요율을 알면 칸에 넣어 주세요.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="links">
+      전체 무료 계산기 15종: <a href="https://node-jh.com/tools/" target="_blank" rel="noopener">https://node-jh.com/tools/</a><br>
+      무료 사이트 진단: <a href="https://node-jh.com/analysis/" target="_blank" rel="noopener">https://node-jh.com/analysis/</a>
+    </p>
+    <p class="fine">
+      참고용 계산입니다. 신고·계약 전 고용노동부 상담전화 1350이나 노무사에게 확인하세요.<br>
+      기준 확인일 2026-12-24 · 국민연금공단, 보건복지부 발표, 고용산재보험료징수법 시행령 제12조<br>
+      GM SOLUTION(지엠솔루션)이 만들었습니다 · <a href="https://node-jh.com/" target="_blank" rel="noopener">node-jh.com</a>
+    </p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var YEAR = {
+    2026: { min: 10320, pen: 0.0475, health: 0.03595, ltc: 0.1314, emp: 0.009 },
+    2027: { min: 10700, pen: 0.05, health: 0.03595, ltc: 0.139, emp: 0.009 }
+  };
+  var PEN_MIN = 410000, PEN_MAX = 6590000, STABLE = 0.0025;
+
+  var f10 = function (n) { return Math.floor(n / 10 + 1e-6) * 10; };
+  var won = function (n) { return Math.round(n).toLocaleString('ko-KR') + '원'; };
+  var num = function (s) { return Number(String(s == null ? '' : s).replace(/[^\d.]/g, '')) || 0; };
+  var $ = function (id) { return document.getElementById(id); };
+  var restHours = function (h) { return h < 15 ? 0 : (Math.min(h, 40) / 40) * 8; };
+
+  function insurance(pay, y) {
+    var r = YEAR[y], base = Math.floor(Math.min(PEN_MAX, Math.max(PEN_MIN, pay)) / 1000) * 1000;
+    var pen = pay > 0 ? f10(base * r.pen) : 0;
+    var health = f10(pay * r.health);
+    var ltc = f10(health * r.ltc);
+    var emp = f10(pay * r.emp);
+    return { pen: pen, health: health, ltc: ltc, emp: emp, me: pen + health + ltc + emp, boss: pen + health + ltc + emp + f10(pay * STABLE) };
+  }
+
+  function renderWeekly() {
+    var y = $('year').value, min = YEAR[y].min;
+    var wage = num($('wage').value), hours = num($('hours').value);
+    var alertEl = $('w-alert');
+    var notices = [];
+
+    if (!(wage > 0) || !(hours > 0)) {
+      $('w-pay').textContent = '-';
+      ['w-rest', 'w-monthpay', 'w-week', 'w-weeksum', 'w-months', 'w-real'].forEach(function (id) { $(id).textContent = '-'; });
+      alertEl.hidden = false; alertEl.textContent = '시급과 1주 근로시간을 넣어 주세요.';
+      return;
+    }
+    if (wage < min) notices.push('시급이 ' + y + '년 최저임금 ' + won(min) + '보다 낮습니다.');
+
+    if (hours < 15) {
+      $('w-big-label').textContent = '1주 주휴수당';
+      $('w-pay').textContent = '해당 없음';
+      $('w-rest').textContent = '0시간';
+      $('w-monthpay').textContent = '0원';
+      $('w-week').textContent = won(wage * hours);
+      $('w-weeksum').textContent = won(wage * hours);
+      $('w-months').textContent = won(wage * hours * 4.345);
+      $('w-real').textContent = won(wage);
+      notices.unshift('1주 소정근로시간이 15시간보다 적으면 주휴수당이 나오지 않습니다.');
+      alertEl.hidden = false; alertEl.textContent = notices.join(' ');
+      return;
+    }
+
+    var h = restHours(hours), pay = h * wage, week = wage * hours;
+    $('w-big-label').textContent = '1주 주휴수당 (' + y + '년)';
+    $('w-pay').textContent = won(pay);
+    $('w-rest').textContent = (Math.round(h * 100) / 100) + '시간';
+    $('w-monthpay').textContent = won(pay * 4.345);
+    $('w-week').textContent = won(week);
+    $('w-weeksum').textContent = won(week + pay);
+    $('w-months').textContent = won((week + pay) * 4.345);
+    $('w-real').textContent = won((week + pay) / hours);
+
+    if (notices.length) { alertEl.hidden = false; alertEl.textContent = notices.join(' '); }
+    else { alertEl.hidden = true; alertEl.textContent = ''; }
+  }
+
+  function renderLabor() {
+    var y = $('lyear').value;
+    var pay = num($('pay').value), bonus = num($('bonus').value), people = Math.max(1, Math.round(num($('people').value) || 1));
+    var accident = num($('accident').value);
+    var alertEl = $('l-alert');
+
+    if (!(pay > 0)) {
+      $('l-month').textContent = '-';
+      ['l-pay', 'l-bonus', 'l-ins', 'l-sev', 'l-year', 'l-mult', 'l-people-total'].forEach(function (id) { $(id).textContent = '-'; });
+      $('l-people-row').hidden = true;
+      alertEl.hidden = false; alertEl.textContent = '월 급여를 넣어 주세요.';
+      return;
+    }
+    alertEl.hidden = true; alertEl.textContent = '';
+
+    var avg = pay + bonus / 12;
+    var ins = insurance(avg, y).boss + f10((avg * accident) / 100);
+    var sev = avg / 12;
+    var yearCost = (pay + ins + sev) * 12 + bonus;
+    var month = yearCost / 12;
+    var mult = Math.round((month / pay) * 100) / 100;
+
+    $('l-big-label').textContent = '한 달 평균 인건비 (1명, ' + y + '년 요율)';
+    $('l-month').textContent = won(month);
+    $('l-pay').textContent = won(pay);
+    $('l-bonus').textContent = won(bonus / 12);
+    $('l-ins').textContent = won(ins);
+    $('l-sev').textContent = won(sev);
+    $('l-year').textContent = won(yearCost);
+    $('l-mult').textContent = mult + '배';
+
+    if (people > 1) {
+      $('l-people-row').hidden = false;
+      $('l-people-label').textContent = '직원 ' + people + '명 합계 (한 달 / 1년)';
+      $('l-people-total').textContent = won(month * people) + ' / ' + won(yearCost * people);
+    } else {
+      $('l-people-row').hidden = true;
+    }
+
+    $('l-note').textContent = '직원 150명 미만 회사 기준입니다. ' + (accident > 0 ? '산재보험은 넣어 주신 요율(' + accident + '%)로 계산했습니다.' : '산재보험은 업종마다 달라 넣지 않았습니다. 요율을 알면 칸에 넣어 주세요.');
+  }
+
+  ['year', 'wage', 'hours'].forEach(function (id) {
+    $(id).addEventListener('input', renderWeekly);
+    $(id).addEventListener('change', renderWeekly);
+  });
+  ['lyear', 'pay', 'bonus', 'people', 'accident'].forEach(function (id) {
+    $(id).addEventListener('input', renderLabor);
+    $(id).addEventListener('change', renderLabor);
+  });
+
+  renderWeekly();
+  renderLabor();
+})();
+</script>
+</body>
+</html>
