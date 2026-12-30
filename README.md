@@ -64,3 +64,8 @@ GM SOLUTION plans, designs, builds and operates websites, apps and business soft
 ## License
 
 Documentation: CC BY 4.0. Calculator rates and formulas follow the cited public sources.
+
+## ▶ Interactive demo widgets (GitHub Pages)
+
+- [Freelancer withholding 3.3% → 2.2% + VAT reverse](https://gmsolution-official.github.io/korea-business-free-calculators/freelancer-33-widget.html)
+- [2027 minimum wage · weekly holiday pay · real labor cost (×1.19)](https://gmsolution-official.github.io/korea-business-free-calculators/labor-cost-widget.html)
