@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gmsolution-official.github.io/korea-business-free-calculators/sitemap.xml
